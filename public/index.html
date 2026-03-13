@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Asíncrona de Información</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="contenedor">
+        <h1>Gestión de Productos</h1>
+        <p>Interactúa con la información desde el servidor sin recargar la página.</p>
+
+        <section class="controles">
+            <input type="text" id="searchInput" placeholder="🔎 Buscar producto..." />
+            <select id="categoryFilter">
+                <option value="Todas">🗂 Todas las categorías</option>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Accesorios">Accesorios</option>
+                <option value="Audio">Audio</option>
+            </select>
+            <button id="btnCargar">🔃 Recargar productos</button>
+        </section>
+
+        <section class="formulario-producto">
+            <h2>➕ Agregar Producto</h2>
+            <form id="formAgregarProducto">
+                <div class="grupo-input">
+                    <input type="text" id="nombreProducto" placeholder="Nombre del producto" required />
+                    <input type="number" id="precioProducto" placeholder="Precio ($)" min="1" required />
+                    <select id="categoriaProducto" required>
+                        <option value="" disabled selected>Categoría</option>
+                        <option value="Tecnología">Tecnología</option>
+                        <option value="Accesorios">Accesorios</option>
+                        <option value="Audio">Audio</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                <button type="submit">Agregar</button>
+            </form>
+        </section>
+
+        <div id="loader" class="loader-container" style="display: none;">
+            <div class="loader"></div>
+            <p>⏳ Cargando...</p>
+        </div>
+
+        <div id="mensaje" class="mensaje"></div>
+        <div id="sinResultados" class="sin-resultados" style="display: none;">
+            ❌ No se encontraron productos.
+        </div>
+        
+        <section id="listaProductos" class="grid-productos"></section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
